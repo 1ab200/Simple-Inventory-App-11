@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Consumables Inventory</title>
+	<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+
+  <link rel="icon" href="https://qudscam.com/storage/13/01JV329X1WE6KH0G06KNB3DJ0Y.png?v=1769197536">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+		
+<div class="app">
+
+  <!-- صفحة المنتجات -->
+  <div id="productsPage" class="page active">
+    <div class="header">
+      <h3>المنتجات</h3>
+
+      <!-- زر القائمة + زر الإضافة -->
+      <div class="header-actions">
+        <button id="menuBtn">☰</button>
+		<br>
+        <button id="addProductBtn">+</button>
+      </div>
+    </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="بحث" class="search">
+    </div>
+
+    <button onclick="showAllProducts()" class="print-btn">عرض الكل</button>
+    <button onclick="printProducts()" class="print-btn">طباعة PDF</button>
+
+  <!-- شريط التنقل السفلي -->
+<div class="bottom-nav">
+  <button onclick="showPage('products')">📦<br>المنتجات</button>
+  <button onclick="showPage('categories')">📁<br>الأصناف</button>
+  <button onclick="showLowStock()">⚠️<br>قارب على الانتهاء</button>
+</div>
+  <br>
+
+    <div id="productsList"></div>
+  </div>
+
+  <!-- صفحة الأصناف -->
+  <div id="categoriesPage" class="page">
+    <div class="header">
+      <h3>الأصناف</h3>
+
+      <!-- زر الإضافة فقط -->
+      <button id="addCategoryBtn">+</button>
+    </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="بحث" class="search" id="catSearch">
+    </div>
+ <!-- شريط التنقل السفلي -->
+  <div class="bottom-nav">
+    <button onclick="showPage('products')">📦<br>المنتجات</button>
+    <button onclick="showPage('categories')">📁<br>الأصناف</button>
+  </div>
+<br>
+    <div id="categoriesList"></div>
+  </div>
+
+ 
+
+</div>
+
+<!-- ===== القائمة الجانبية (Hamburger Menu) ===== -->
+<div id="sideMenu" class="side-menu">
+  <div class="side-header">
+    <h3>📦 Consumables</h3>
+  </div>
+
+  <button onclick="exportToExcel()">📤 تصدير المنتجات إلى Excel</button>
+  <button onclick="importFromExcel()">📥 استيراد من Excel</button>
+  <button onclick="openBackupPage()">☁️ النسخ الاحتياطي</button>  
+  <button onclick="exitApp()">🚪 خروج</button>
+  <hr>
+  <button class="close-menu" id="closeMenuBtn">اغلاق</button>
+  <button onclick="window.location.href='abood.html'">👨‍💻 لمحة عن المبرمج</button>
+  <input type="file" id="excelInput" accept=".xlsx,.xls" hidden>
+</div>
+
+
+<!-- نافذة إضافة منتج -->
+<div id="productForm" class="modal">
+  <div class="modal-content">
+    <h3>إضافة منتج</h3>
+
+    <input id="pName" placeholder="اسم المنتج">
+    <div style="display:flex; align-items:center; gap:5px;">
+      <button type="button" onclick="changeQty(-1)">➖</button>
+
+        <input id="pQty" type="number" placeholder="الكمية" style="text-align:center;">
+
+      <button type="button" onclick="changeQty(1)">➕</button>
+
+        <!-- الزر الجديد -->
+      <button type="button" onclick="openQtyModal()">🔢</button>
+    </div>
+    <input id="pPrice" type="number" placeholder="السعر">
+
+    <select id="pCategory"></select>
+
+    <input id="pImage" type="file" accept="image/*">
+
+    <button onclick="saveProduct()">حفظ</button>
+    <button onclick="closeForm()">إلغاء</button>
+  </div>
+</div>
+<!-- مودال تعديل كمية متقدم -->
+<div id="qtyModal" class="modal">
+  <div class="modal-content">
+    <h3>تعديل الكمية</h3>
+
+    <input id="qtyInput" type="number" placeholder="ادخل الرقم">
+
+    <div style="display:flex; gap:10px;">
+      <button onclick="applyQtyChange('minus')">➖ خصم</button>
+      <button onclick="applyQtyChange('plus')">➕ إضافة</button>
+    </div>
+
+    <button onclick="closeQtyModal()">إلغاء</button>
+  </div>
+</div>
+<!-- مودال تكبير الصورة -->
+<div id="imagePreviewModal" class="modal">
+  <div class="modal-content" style="background:transparent; box-shadow:none; text-align:center;">
+    <img id="previewImage" style="max-width:90%; max-height:80vh; border-radius:10px;">
+    <br><br>
+    <button onclick="closeImagePreview()" style="width:100%;">إغلاق</button>
+  </div>
+</div>
+<!-- مودال عن المبرمج -->
+<div id="aboutModal" class="modal">
+  <div class="modal-content">
+    <h3 style="margin-top:0;">لمحة عن المبرمج</h3>
+    <p id="aboutText" style="text-align:right; line-height:1.6;">
+      <!-- النص راح يتعبأ من الجافا -->
+    </p>
+    <button onclick="closeAbout()" style="width:100%; margin-top:10px;">إغلاق</button>
+  </div>
+</div>
+<!-- نسخ الاحتياطية  -->
+<div id="backupPage" class="modal">
+  <div class="modal-content">
+    <h3>النسخ الاحتياطي</h3>
+
+    <input id="backupEmail" placeholder="أدخل بريدك الإلكتروني">
+
+    <button onclick="saveBackup()">💾 حفظ النسخة الاحتياطية</button>
+<button onclick="restoreBackup()">📂 استرجاع النسخة الاحتياطية</button>
+<button onclick="syncWithManager()">🔄 مزامنة مع المدير</button>
+<button onclick="logoutBackup()">🚪 تسجيل خروج</button>
+
+
+    <p id="backupMsg"></p>
+
+    <button onclick="closeBackup()">إغلاق</button>
+  </div>
+</div>
+<!-- الغطاء الخلفي للقائمة الجانبية -->
+<div id="sideOverlay" class="side-overlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</body>
+</html>

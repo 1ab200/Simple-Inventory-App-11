@@ -1,0 +1,21 @@
+{
+  "name": "Inventory App",
+  "short_name": "Inventory",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#F54927",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://qudscam.com/storage/13/01JV329X1WE6KH0G06KNB3DJ0Y.png?v=1769197536",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://qudscam.com/storage/13/01JV329X1WE6KH0G06KNB3DJ0Y.png?v=1769197536",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

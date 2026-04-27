@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لمحة عن المبرمج</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: white;
+      text-align: center;
+    }
+
+    .app {
+      max-width: 400px;
+      margin: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .header h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .header button {
+      background: #F54927;
+      border: none;
+      color: white;
+      font-size: 20px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-content {
+      text-align: right;
+      line-height: 1.6;
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .about-content p b {
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* زر الرجوع */
+    .back-btn {
+      padding: 12px 20px;
+      background: #F54927;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .app {
+        padding: 15px;
+      }
+      .header h3 {
+        font-size: 18px;
+      }
+      .header button {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+      }
+      .back-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 767px) {
+      .app {
+        max-width: 95%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        max-width: 500px;
+      }
+      .header h3 {
+        font-size: 24px;
+      }
+      .back-btn {
+        font-size: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .app {
+        max-width: 600px;
+      }
+      .header h3 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h3>لمحة عن المبرمج</h3>
+  </div>
+
+  <div class="about-content">
+    <p>
+      مرحباً! 👋 أنا أعمل على تصميم وبرمجة المواقع، التطبيقات، وأنظمة الأعمال بطريقة احترافية وسريعة.<br><br>
+      إذا تحتاج موقع إلكتروني متجاوب، تطبيق جوال، أو نظام جرد/إدارة لشركتك، أنا جاهز أساعدك وأحول فكرتك إلى واقع.<br><br>
+      تواصل معي الآن وسأقوم بتنفيذ المشروع حسب احتياجك وبأفضل سعر.<br><br>
+      <b>0791153654</b>
+      <b>kanaanabdalrhman9@gmail.com</b>
+      <b>م.عبد الرحمن محمد كنعان</b>
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="goBack()">⬅️ رجوع للصفحة الرئيسية</button>
+</div>
+
+<script>
+  function goBack() {
+    window.history.back();
+  }
+</script>
+
+</body>
+</html>
